@@ -1,4 +1,3 @@
-
 services:
   postgres:
     image: postgres:17-alpine
@@ -22,5 +21,24 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7-alpine
+    container_name: codefort-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    restart: unless-stopped
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - codefort_redis_data:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   codefort_postgres_data:
+  codefort_redis_data:
